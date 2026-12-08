@@ -582,19 +582,7 @@ function clear()
 // Return true if Pokemon given by @id exists in saved storage
 function isSaved(id)
 {
-	var keys = Object.keys(storage.savedpokemon);
-	var saved = false;
-
-	for(i = 0; i < keys.length; i++)
-	{
-		if(keys[i] == id)
-		{
-			saved = true;
-			break;
-		}
-	}
-
-	return saved;
+	return !!(storage.savedpokemon && storage.savedpokemon[id]);
 }
 
 // Poll HTML form and store valid input in local storage

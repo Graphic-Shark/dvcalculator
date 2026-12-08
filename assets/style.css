@@ -4,7 +4,7 @@
 	border-color: #839172;
 	border-collapse: collapse;
 	border-style: solid;
-	color: #444444;
+	color: #ffffff;
 	font-family: "Palatino Linotype", "Book Antiqua", "Palatino", "Serif";
 	font-size: 100%;
 	margin: 0;
@@ -15,7 +15,7 @@
 
 body
 {
-	background-color: #FBFFF7;
+	background: linear-gradient(to top, #050115, #091E3D);
 	font-size: 18px;
 	line-height: 1.25em;
 	margin: 0 0 20px;
@@ -23,7 +23,7 @@ body
 
 button
 {
-	background-color: transparent;
+	background-color: #2670E2;
 	margin: 0 3px;
 	float: left;
 	/* font-variant: small-caps; */
@@ -37,11 +37,11 @@ button:hover
 
 div.column
 {
-	background-color: #FCFCF0;
+	background-color: #030E1f;
 	display: inline-block;
 	margin: 10px 6px 5px;
 	box-shadow: 1px 1px 3px black;
-	border-radius: 4px;
+	border-radius: 8px;
 }
 
 div.column > h4:first-child span
@@ -74,19 +74,14 @@ h3.boxArt
 
 h4
 {
-	background-color: #eaf2ce;
+	background-color: #0F3571;
 	font-size: 1.1em;
 	margin: 0 0 2px;
-	padding: 1px 8px 3px;
+	padding: 8px;
+	color: #ffffff;
 	text-align: right;
+    border-radius: 8px 8px 0 0;
 	border-width: 0 0 1px;
-}
-
-hr
-{
-	background-color: #000000;
-	height: 1px;
-	margin: 0 0 10px;
 }
 
 img.types
@@ -103,7 +98,7 @@ input
 
 input.button
 {
-	background-color: #f7f7f7;
+	background-color: #2670E2;
 	box-shadow: inset black -1px -1px 2px;
 	font-size: 1.2em;
 	/* font-variant: small-caps; */
@@ -111,7 +106,7 @@ input.button
 
 input.button:hover
 {
-	background-color: #ebebeb;
+	background-color:#001F3F;
 }
 
 /* targets the calculate button */
@@ -142,10 +137,11 @@ label[for='MAX_EXP']
 select
 {
 	border-width: 0;
-	border-radius: 2px;
-	margin: 3px 3px 5px 3px;
+	border-radius: 4px;
+	margin: 3px;
 	padding: 4px 6px;
-	background-color: #fffff0;
+	color: #ffffff;
+	background-color: #030e1f;
 }
 
 ul
@@ -369,7 +365,7 @@ tr.record:last-of-type > td:last-of-type
 
 #HEADER input
 {
-	background-color: #ebebeb;
+	background-color:#001F3F;
 	border-radius: 4px;
 	padding: 2px 6px 4px;
 	float: right;
@@ -910,7 +906,7 @@ tr.record:last-of-type > td:last-of-type
 
 .highlighted
 {
-	background-color:#e0ffff !important;
+	background-color:#004080 !important;
 }
 
 .mapCaption
@@ -920,7 +916,7 @@ tr.record:last-of-type > td:last-of-type
 	left: 0;
 	bottom: 10px;
 	width: 200px;
-	background-color: #ebebeb;
+	background-color:#001F3F;
 	box-shadow: inset black -2px -2px 8px;
 	padding: 3px;
 	z-index: 2;
@@ -959,7 +955,7 @@ tr.record:last-of-type > td:last-of-type
 
 .saved
 {
-	background-color: #DDEAF0;
+	background-color:#003366;
 	font-style: italic;
 }
 
@@ -980,7 +976,7 @@ tr.record:last-of-type > td:last-of-type
 
 .smallButton:hover
 {
-	background-color: #ebebeb;
+	background-color:#001F3F;
 }
 
 .shaded
