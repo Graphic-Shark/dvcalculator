@@ -8,6 +8,9 @@
 		<link href="assets/style.css" rel="stylesheet" type="text/css"/>
 		<!-- The Fetch API doesn't work for local JSON files (browser security reasons) and this app was designed for offline use.
 			 Data is duplicated in these JS files and loaded statically. -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
 		<script src="assets/data/kanto_data.js" type="text/javascript"></script>
 		<script src="assets/data/johto_data.js" type="text/javascript"></script>
 		<script src="dvcalculator.js" type="text/javascript"></script>
@@ -28,7 +31,7 @@
 				<div id="HEADER">
 					<!--if user presses enter on page focus this blocks an unwanted submit action-->
 					<input id='DUMMY' name='dummy' type='button' action='#' value=''/>
-					<h3>Pokemon</h3>
+					<h3>Pokémon</h3>
 					<script>
 					if(storage.gen == 1)
 					{
@@ -79,7 +82,7 @@
 				</div>
 				<div class='column'>
 					<h4 id='SELECT'>
-						<span>Pokemon</span>
+						<span>Pokémon</span>
 						<script>
 						index();
 
@@ -222,9 +225,10 @@
 
 								if(storage.outofrange == true)
 								{
-									text = document.createTextNode("Out of range!");
+									text = document.createTextNode("Stats Are Out of Range!");
 									error.appendChild(text);
 									td.appendChild(error);
+									td.setAttribute('title', 'The stats you have entered are out of range for this Pokemon and level. Check your numbers and calculate again.');
 									$("ERROR_CONTAINER").appendChild(td);
 								}
 								else if(storage.prompt == true)
@@ -403,12 +407,14 @@
 							{
 								var td = document.createElement('td');
 								td.setAttribute('class', 'index');
+								td.setAttribute('title', 'Hidden Power: a move whose type and strength are determined by the Pokémon\'s DVs. Estimated from the current DV guess, so it is only reliable once the DV ranges are narrow.');
 								var text = document.createTextNode('Hipo');
 								td.appendChild(text);
 								$("HIPO").appendChild(td);
 								td = document.createElement('td');
 								// only displayed gen 2 so colspan relative to numstats unneeded
 								td.setAttribute('colspan', 4);
+								td.setAttribute('title', 'Hidden Power Level');
 								text = document.createTextNode(String(storage.hiddenpower.damage));
 								td.appendChild(text);
 								$("HIPO").appendChild(td);
@@ -419,6 +425,8 @@
 								var typeImg = document.createElement('img');
 								typeImg.setAttribute('class', 'types');
 								typeImg.setAttribute('src', src);
+								typeImg.setAttribute('title', 'Hidden Power Type');
+								typeImg.setAttribute('alt', 'Hidden Power Type: ' + type);
 								td.appendChild(typeImg);
 								$("HIPO").appendChild(td);
 							}
@@ -428,15 +436,36 @@
 							<script>
 							if(storage.display.rare)
 							{
+								var verdict = getVerdict();
+
+								// Label
 								var td = document.createElement('td');
-								var text = document.createTextNode('Rare');
 								td.setAttribute('class', 'index');
-								td.appendChild(text);
+								td.setAttribute('title', 'Rare: rough chance that a wild Pokemon has these DVs or better. Next to it, a keep-or-release recommendation based on the total of this Pokemon\'s DVs.');
+								td.appendChild(document.createTextNode('Rare'));
 								$("RARE").appendChild(td);
+
+								// 1 column: rarity percentage
 								td = document.createElement('td');
-								td.setAttribute('colspan', storage.global.numstats);
-								text = document.createTextNode(String(storage.rarity) + "%");
-								td.appendChild(text);
+								var rareTip = 'Rough chance that a wild Pokemon has these DVs or better. Based on the calculator\'s best guess for each DV.';
+								if(!verdict.enough)
+								{
+									td.setAttribute('class', 'rare-estimate');
+									rareTip += ' Still an estimate until the DV ranges narrow.';
+								}
+								td.setAttribute('title', rareTip);
+								td.appendChild(document.createTextNode(String(storage.rarity) + "%"));
+								$("RARE").appendChild(td);
+
+								// Remaining columns: verdict text
+								td = document.createElement('td');
+								td.setAttribute('colspan', storage.global.numstats - 1);
+								td.setAttribute('class', 'verdict verdict-' + verdict.key + (verdict.partial ? ' verdict-partial' : ''));
+								var tip = 'Total of the five DVs is between ' + verdict.minTotal + ' and ' + verdict.maxTotal + ' out of a possible 75.';
+								if(!verdict.enough)
+									tip += ' Level up and re-enter the stats to narrow it down.';
+								td.setAttribute('title', tip);
+								td.appendChild(document.createTextNode(verdict.text));
 								$("RARE").appendChild(td);
 							}
 							</script>
@@ -444,9 +473,9 @@
 						<tr id='CONTROLS'>
 							<td id="POKEMON_CONTROLS" colspan="7">
 								<input type='button' id='CALCULATE' class='button' name='calculate' value='Calculate' onclick='calculateDV()'/>
-								<button type='button' id='LEVELUP' name='levelup' onclick='levelUp()'><img src='assets/candy.png'/></button>
-								<button type='button' id='REVERT' name='revert' onclick='devolvePokemon()'><img src='assets/devolve.png'/></button>
-								<button type='button' id='EVOLVE' name='evolve' onclick='evolvePokemon()'><img src='assets/evolve.png'/></button>
+								<button type='button' id='LEVELUP' title="Level Up Pokemon" name='levelup' onclick='levelUp()'><img src='assets/candy.png'/></button>
+								<button type='button' id='REVERT' title="Devolve Pokemon" name='revert' onclick='devolvePokemon()'><img src='assets/devolve.png'/></button>
+								<button type='button' id='EVOLVE' title="Evolve Pokemon" name='evolve' onclick='evolvePokemon()'><img src='assets/evolve.png'/></button>
 
 								<script>
 								if(cached)
@@ -1053,7 +1082,7 @@
 				</p>
 				<p>
 					<span class='bold'>"Rare" stat</span><br/>
-					The "Rare" stat is an estimate of the probability of finding a Pokemon with the given DVs or better in the wild. It does not factor in the species of the Pokemon,
+					The "Rare" stat is an estimate of the probability of finding a Pokemon with the given DVs or better in the wild. The lower the percentage, the better. It does not factor in the species of the Pokemon,
 					whether or not it's shiny, or any other considerations. It's calculated from a probability distribution of Pokemon DVs. It will vary as DV accuracy is improved over multiple levels.
 				</p>
 				<p>

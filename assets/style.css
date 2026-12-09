@@ -1,11 +1,8 @@
 *
 {
-	border: 0;
-	border-color: #839172;
-	border-collapse: collapse;
-	border-style: solid;
+	border: none;
 	color: #ffffff;
-	font-family: "Palatino Linotype", "Book Antiqua", "Palatino", "Serif";
+	font-family: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
 	font-size: 100%;
 	margin: 0;
 	padding: 0;
@@ -31,8 +28,10 @@ button
 
 button:hover
 {
-	box-shadow: -2px -2px 6px 1px #8cbd52 inset;
-	border-radius: 7px;
+	cursor: pointer;
+	outline: 2px solid #2670E2;
+	outline-offset: -2px;
+	background-color:#001F3F;
 }
 
 div.column
@@ -92,8 +91,13 @@ img.types
 input
 {
 	background-color: #fff;
-	border-style: dotted;
+	border-radius: 4px;
 	padding: 1px 8px 5px;
+}
+
+input:focus
+{
+	outline: 2px solid #2670E2;
 }
 
 input.button
@@ -101,11 +105,15 @@ input.button
 	background-color: #2670E2;
 	box-shadow: inset black -1px -1px 2px;
 	font-size: 1.2em;
+	border: none;
 	/* font-variant: small-caps; */
 }
 
 input.button:hover
 {
+	cursor: pointer;
+	outline: 2px solid #2670E2;
+	outline-offset: -2px;
 	background-color:#001F3F;
 }
 
@@ -114,7 +122,7 @@ input.button:first-of-type
 {
 	font-size: 1.2rem;
 	padding: 6px 8px;
-	margin: 2px 6px 0 0;
+	margin: 6px 6px 0 4px;
 	border-radius: 4px;
 }
 
@@ -136,6 +144,7 @@ label[for='MAX_EXP']
 
 select
 {
+	cursor: pointer;
 	border-width: 0;
 	border-radius: 4px;
 	margin: 3px;
@@ -180,7 +189,8 @@ td
 
 tr.heading td:hover
 {
-	background-color: #F3F3F3;
+	cursor: pointer;
+	background-color: #0F3571;
 }
 
 tr.record:last-of-type
@@ -226,6 +236,11 @@ tr.record:last-of-type > td:last-of-type
 	width: 15%;
 }
 
+#LOOKUP tr:nth-child(even)
+{
+	background-color: #061730;
+}
+
 #LOOKUP tr:last-of-type > td:last-of-type
 {
 	padding-bottom: 10px;
@@ -241,6 +256,11 @@ tr.record:last-of-type > td:last-of-type
 #LOOKUP td.index
 {
 	padding: 10px 0;
+}
+
+#LOOKUP tr:not(:nth-child(-n+3)):hover
+{
+	outline: 2px solid #83AFF2;
 }
 
 #RECORDS td.index
@@ -355,19 +375,27 @@ tr.record:last-of-type > td:last-of-type
 
 #HEADER
 {
-	margin: 15px 0 5px;
+	margin-bottom: 16px;
+	padding: 8px 0;
+	font-family: "Pixelify Sans", sans-serif;
+	background-color: #0f3571;
+	box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 1.15);
 }
 
 #HEADER h3
 {
+	font-weight: 200;
+	letter-spacing: 1px;
+	font-family: "Pixelify Sans", sans-serif;
 	padding: 9px 1px 0;
 }
 
 #HEADER input
 {
-	background-color:#001F3F;
+	background-color:#2670E2;
+	border: none;
 	border-radius: 4px;
-	padding: 2px 6px 4px;
+	padding: 4px;
 	float: right;
 	font-size: 0.9rem;
 	margin: 8px 4px 3px;
@@ -375,7 +403,10 @@ tr.record:last-of-type > td:last-of-type
 
 #HEADER input:hover
 {
-	background-color: #d41717;
+	cursor: pointer;
+	outline: 2px solid #2670E2;
+	outline-offset: -2px;
+	background-color: #030e1f;
 	color: white;
 }
 
@@ -484,11 +515,6 @@ tr.record:last-of-type > td:last-of-type
 	padding: 0 1px;
 }
 
-#SELECT
-{
-	padding: 5px;
-}
-
 #SELECT, #ZONE_CONTROLS
 {
 	position: relative;
@@ -496,7 +522,7 @@ tr.record:last-of-type > td:last-of-type
 
 #ZONE_CONTROLS input[type='button']
 {
-	margin: 9px 2px 0;
+	margin: 2px;
 }
 
 #SELECT img
@@ -543,8 +569,7 @@ tr.record:last-of-type > td:last-of-type
 
 #ERROR
 {
-	background: linear-gradient(90deg, #d41717 -50%, #FCFCF0 20%
-		, #FCFCF0 80%, #d41717 150%);
+	background: #731111;
 	border-radius: 2px;
 	font-variant: small-caps;
 	font-size: 1.2em;
@@ -604,7 +629,7 @@ tr.record:last-of-type > td:last-of-type
 
 #CONTROLS
 {
-	border-width: 1px 0 0;
+	background-color: #061730;
 }
 
 #STATS_HEADINGS
@@ -626,6 +651,8 @@ tr.record:last-of-type > td:last-of-type
 {
 	margin: 0 2px 1px;
 	padding: 2px;
+	line-height: 2em;
+	color: #333333;
 	box-shadow: 0 1px 2px black;
 	width: 45px;
 }
@@ -643,9 +670,19 @@ tr.record:last-of-type > td:last-of-type
 
 #POKEMON_CONTROLS button
 {
-	margin: 6px 8px;
-	padding: 4px 6px 2px;
+	cursor: pointer;
+	margin: 6px 10px;
+	border-radius: 15px;
+	padding: 4px;
+	width: 30px;
+	height: 30px;
 	transform: scale(1.4);
+}
+
+#POKEMON_CONTROLS button img
+{
+	width: 22px;
+	height: 22px;
 }
 
 #POKEMON_CONTROLS input.button
@@ -666,6 +703,7 @@ tr.record:last-of-type > td:last-of-type
 
 #TRACK
 {
+	cursor: pointer;
 	margin: 1px 8px 0;
 	/* vertically center the checkbox */
 	position: absolute;
@@ -696,7 +734,19 @@ tr.record:last-of-type > td:last-of-type
 
 #TRACKER td
 {
+	vertical-align: middle;
 	padding: 0 5px;
+}
+
+#TRACKER tr:nth-child(even)
+{
+	background-color: #061730;
+}
+
+#TRACKER tr:not(:nth-child(-n+1)):hover
+{
+	outline: 2px solid #83AFF2;
+	outline-offset: -2px;
 }
 
 #TRACKER_HEADINGS td
@@ -727,19 +777,20 @@ tr.record:last-of-type > td:last-of-type
 {
 	padding: 4px 4px 4px 7px;
 	text-align: left;
+	vertical-align: middle;
 }
 
 #TRACKER tr td:first-child img
 {
-	position: relative;
-	top: -4px;
-	left: -2px;
+	vertical-align: middle;
+	margin-right: 8px;
 }
 
 /* target the cell holding the KO input and set min width to prevent awkward collapse on small screens */
 #TRACKER tr td:last-of-type
 {
 	min-width: 103px;
+	vertical-align: middle;
 }
 
 #VITAMIN_LABELS
@@ -904,11 +955,11 @@ tr.record:last-of-type > td:last-of-type
 	overflow: hidden;
 }
 
-.highlighted
+/*.highlighted
 {
 	background-color:#004080 !important;
 }
-
+*/
 .mapCaption
 {
 	float: left;
@@ -933,6 +984,7 @@ tr.record:last-of-type > td:last-of-type
 .clickarea:hover
 {
 	visibility: visible;
+	color:#030E1f;
 	background-size: contain;
 	background-repeat: no-repeat;
 	background-image: url('player_target.png');
@@ -966,16 +1018,19 @@ tr.record:last-of-type > td:last-of-type
 
 .smallButton
 {
-	background-color: #f7f7f7;
+	background-color: #2670E2;
 	font-size: 0.7em;
 	/* font-variant: small-caps; */
-	border-radius: 2px;
-	padding: 2px 4px;
-	outline: 1px solid #839172;
+	border-radius: 4px;
+	border: none;
+	padding: 8px 8px;
 }
 
 .smallButton:hover
 {
+	cursor: pointer;
+	outline: 2px solid #2670E2;
+	outline-offset: -2px;
 	background-color:#001F3F;
 }
 

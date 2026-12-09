@@ -1676,4 +1676,106 @@ window.onscroll = function() {
 	document.getElementById("TOP_BUTTON").style.display =
 		document.body.scrollTop > 20 || document.documentElement.scrollTop > 20 ? "block" : "none";
 };
+
+/* Verdict: turns the stored DV records into a keep/release recommendation.
+   Uses the combined DV range for HP, Att, Def, Spd and Spc (Sp.D mirrors Spc
+   in gen 2, so it is not counted twice).
+   - Every possible DV combination in one tier  -> final verdict.
+   - Range stretches across tiers but one end is useful -> "X or better" / "X or worse".
+   - Nothing useful yet -> "Needs more data". */
+
+// Tier cut-offs, based on the total of the five DVs (0-75, average about 37).
+// Tweak these numbers to make the verdicts stricter or more forgiving.
+var VERDICT_TIERS = [
+	{max: 22, key: 'bad',     name: 'Bad',      text: 'Bad. Release Pokemon'},
+	{max: 33, key: 'low',     name: 'Low',      text: 'Low-stats. Barely worth it.'},
+	{max: 42, key: 'mid',     name: 'Mid',      text: 'Mid-stats. Might be worth keeping.'},
+	{max: 51, key: 'good',    name: 'Good',     text: 'Good-stats. Keep this one.'},
+	{max: 75, key: 'allstar', name: 'All-Star', text: 'All-Star! Keep this golden find.'}
+];
+var VERDICT_NEEDS_DATA = 'Needs more data, level pokemon and re-enter stats';
+var VERDICT_MORE_DATA = ', needs more data';
+
+function getVerdictTier(total)
+{
+	for(var t = 0; t < VERDICT_TIERS.length; t++)
+	{
+		if(total <= VERDICT_TIERS[t].max)
+			return t;
+	}
+	return VERDICT_TIERS.length - 1;
+}
+
+function getVerdict()
+{
+	var STATS = 5;
+	var lo = [], hi = [];
+
+	for(var i = 0; i < STATS; i++)
+	{
+		lo[i] = 0;
+		hi[i] = 15;
+	}
+
+	// Combine every saved level record: highest minimum and lowest maximum per stat.
+	var records = storage.records || {};
+	var levels = Object.keys(records);
+
+	if(levels.length == 0)
+		return {enough: false, partial: false, text: VERDICT_NEEDS_DATA, key: 'unknown', minTotal: 0, maxTotal: 75};
+
+	for(var r = 0; r < levels.length; r++)
+	{
+		var row = records[levels[r]];
+
+		for(var i = 0; i < STATS; i++)
+		{
+			if(row[i][0] > lo[i]) lo[i] = row[i][0];
+			if(row[i][1] < hi[i]) hi[i] = row[i][1];
+		}
+	}
+
+	var minTotal = 0, maxTotal = 0;
+
+	for(var i = 0; i < STATS; i++)
+	{
+		if(hi[i] < lo[i]) hi[i] = lo[i]; // contradictory records: trust the minimum
+		minTotal += lo[i];
+		maxTotal += hi[i];
+	}
+
+	var low = getVerdictTier(minTotal);   // worst the Pokemon could be
+	var high = getVerdictTier(maxTotal);  // best the Pokemon could be
+	var last = VERDICT_TIERS.length - 1;
+	var result = {enough: false, partial: false, text: VERDICT_NEEDS_DATA, key: 'unknown',
+		minTotal: minTotal, maxTotal: maxTotal};
+
+	if(low == high)
+	{
+		result.enough = true;
+		result.text = VERDICT_TIERS[low].text;
+		result.key = VERDICT_TIERS[low].key;
+	}
+	else if(low > 0 && high == last)
+	{
+		// Even the worst case is decent: safe to keep while you gather more data.
+		result.partial = true;
+		result.key = VERDICT_TIERS[low].key;
+		result.text = VERDICT_TIERS[low].name + ' or better' + VERDICT_MORE_DATA;
+	}
+	else if(low == 0 && high < last)
+	{
+		// Even the best case is weak.
+		result.partial = true;
+		result.key = VERDICT_TIERS[high].key;
+		result.text = VERDICT_TIERS[high].name + ' or worse' + VERDICT_MORE_DATA;
+	}
+	else if(low > 0 && high < last)
+	{
+		result.partial = true;
+		result.text = VERDICT_TIERS[low].name + ' to ' + VERDICT_TIERS[high].name + VERDICT_MORE_DATA;
+	}
+
+	return result;
+}
 //EOF
